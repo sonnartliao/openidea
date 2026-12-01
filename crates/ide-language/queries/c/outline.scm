@@ -12,6 +12,20 @@
 
 (struct_specifier name: (type_identifier) @name body: (field_declaration_list)) @def.struct
 (union_specifier name: (type_identifier) @name body: (field_declaration_list)) @def.struct
+; `struct GNU_PACKED name { ... }`: tree-sitter reads the attribute macro as the tag
+; and the name as a parameterless declarator, which would otherwise hide the struct.
+(function_definition
+  type: (struct_specifier
+    name: (type_identifier)
+    !body)
+  declarator: (identifier) @name
+  body: (compound_statement)) @def.struct
+(function_definition
+  type: (union_specifier
+    name: (type_identifier)
+    !body)
+  declarator: (identifier) @name
+  body: (compound_statement)) @def.struct
 (enum_specifier name: (type_identifier) @name body: (enumerator_list)) @def.enum
 (enumerator name: (identifier) @name) @def.enum_member
 (field_declaration_list (field_declaration declarator: [

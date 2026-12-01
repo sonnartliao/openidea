@@ -513,6 +513,13 @@ fn outline_c() {
 }
 
 #[test]
+fn c_attribute_macro_before_a_struct_tag_is_still_a_struct() {
+    let t = tags("c", "struct GNU_PACKED topology_db { int x; };\nunion GNU_PACKED value_u { int y; };\n");
+    assert!(has_tag(&t, "topology_db", SymbolKind::Struct, None));
+    assert!(has_tag(&t, "value_u", SymbolKind::Struct, None));
+}
+
+#[test]
 fn outline_cpp() {
     let src = r#"#include <vector>
 namespace app {
